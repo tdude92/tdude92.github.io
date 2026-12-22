@@ -17,8 +17,19 @@ export default function Desktop() {
           : null;
       setSelectedId(icon?.dataset.desktopIcon ?? null);
     };
+    // Clicks inside a page in a window (an iframe) never reach this document,
+    // but the page taking focus does: it counts as a click elsewhere.
+    const onBlur = () => {
+      if (document.activeElement instanceof HTMLIFrameElement) {
+        setSelectedId(null);
+      }
+    };
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    window.addEventListener("blur", onBlur);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("blur", onBlur);
+    };
   }, []);
 
   useEffect(() => {

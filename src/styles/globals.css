@@ -40,3 +40,10 @@ a {
     color-scheme: dark;
   }
 }
+
+/* While a window or icon is being dragged (react-draggable adds this class),
+   let the mouse pass over pages in windows: an iframe would otherwise take
+   the mouse events and the drag would stall. */
+.react-draggable-transparent-selection iframe {
+  pointer-events: none;
+}

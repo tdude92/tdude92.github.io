@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freedoom</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        color: #e3d8dd;
+        font: 15px/1.4 "Ubuntu Mono", ui-monospace, Menlo, Consolas, monospace;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* The engine draws 640x400; DOOM was made for 4:3 screens. */
+      canvas {
+        width: min(100vw, calc(100vh * 4 / 3));
+        aspect-ratio: 4 / 3;
+        image-rendering: pixelated;
+        background: #000;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 16px;
+        box-sizing: border-box;
+        text-align: center;
+        background: rgba(0, 0, 0, 0.82);
+      }
+
+      .overlay[hidden] {
+        display: none;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 26px;
+        color: #e1bbc9;
+      }
+
+      p {
+        margin: 0;
+        max-width: 560px;
+      }
+
+      .muted {
+        color: #a59ba2;
+        font-size: 13px;
+      }
+
+      button,
+      label.button {
+        font: inherit;
+        color: #fff;
+        background: #4ea202;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 22px;
+        cursor: pointer;
+      }
+
+      label.button {
+        background: transparent;
+        border: 1px solid #a59ba2;
+        padding: 4px 12px;
+        font-size: 13px;
+      }
+
+      button:hover,
+      label.button:hover {
+        filter: brightness(1.15);
+      }
+
+      a {
+        color: #729fcf;
+      }
+
+      kbd {
+        font: inherit;
+        color: #fff;
+      }
+
+      pre {
+        max-width: 560px;
+        max-height: 120px;
+        overflow: auto;
+        margin: 0;
+        text-align: left;
+        font-size: 12px;
+        color: #a59ba2;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="screen" width="640" height="400"></canvas>
+
+    <div class="overlay" id="start">
+      <h1>Freedoom: Phase 1</h1>
+      <p>
+        The original DOOM engine, released by id Software as open source,
+        running Freedoom: a free game made for it by its community, with its
+        own levels, art and music.
+      </p>
+      <button id="play">Play</button>
+      <p class="muted">
+        Own DOOM? Play your copy:
+        <label class="button"
+          >Load a .wad file…<input id="wad-input" type="file" accept=".wad" hidden
+        /></label>
+        <br />It is read in this tab only and never uploaded.
+      </p>
+      <p class="muted">
+        <kbd>W A S D</kbd> or <kbd>arrows</kbd> move · <kbd>← →</kbd> turn ·
+        <kbd>F</kbd> or click fire · <kbd>Space</kbd> open/use ·
+        <kbd>Shift</kbd> run · <kbd>1–7</kbd> weapons · <kbd>Tab</kbd> map ·
+        <kbd>Esc</kbd> menu. No sound yet.
+      </p>
+      <p class="muted">
+        Engine: <a href="https://github.com/ozkl/doomgeneric" target="_blank">doomgeneric</a>
+        (GPL-2.0, <a href="https://github.com/tdude92/tdude92.github.io/tree/main/doom" target="_blank">source</a>).
+        Game: <a href="https://freedoom.github.io/" target="_blank">Freedoom</a>
+        (© Freedoom contributors, <a href="freedoom-license.txt" target="_blank">BSD licence</a>).
+      </p>
+    </div>
+
+    <div class="overlay" id="message" hidden>
+      <h1 id="message-title"></h1>
+      <p id="message-text"></p>
+      <pre id="message-log" hidden></pre>
+      <button id="message-button"></button>
+    </div>
+
+    <script type="module" src="doom.js"></script>
+  </body>
+</html>
