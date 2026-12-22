@@ -3,6 +3,7 @@ import {
   TbBrandDiscord,
   TbBrandRust,
   TbCar,
+  TbDeviceGamepad2,
   TbFish,
   TbFolderFilled,
   TbGalaxy,
@@ -53,7 +54,13 @@ export interface ThemeApp {
   night: Pick<BaseApp, "name" | "icon">; // shown in night mode
 }
 
-export type App = TerminalApp | FolderApp | ThemeApp;
+// Opens a window showing a web page, such as a game under public/.
+export interface WebApp extends BaseApp {
+  type: "web";
+  url: string;
+}
+
+export type App = TerminalApp | FolderApp | ThemeApp | WebApp;
 
 // The name and icon to show for an app in the current theme.
 export const appearance = (app: App, theme: Theme) =>
@@ -118,6 +125,16 @@ const projects: FolderApp = {
   ],
 };
 
+// The DOOM engine running Freedoom, a free game made for it. Built into
+// public/freedoom/ by doom/build.sh.
+const freedoom: WebApp = {
+  type: "web",
+  id: "freedoom",
+  name: "Freedoom",
+  icon: TbDeviceGamepad2,
+  url: "/freedoom/index.html",
+};
+
 // Shows the mode a double-click switches to.
 const themeToggle: ThemeApp = {
   type: "theme",
@@ -132,7 +149,7 @@ export const HOME: FolderApp = {
   id: "home",
   name: "Home",
   icon: TbHomeFilled,
-  children: [aboutMe, projects, themeToggle],
+  children: [aboutMe, projects, freedoom, themeToggle],
 };
 
 // Opened when the page loads.

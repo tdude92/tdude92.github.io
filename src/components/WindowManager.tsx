@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useState } from "react";
-import { App, FolderApp, TerminalApp } from "@/apps";
+import { App, FolderApp, TerminalApp, WebApp } from "@/apps";
 import { ThemeContext } from "@/components/ThemeProvider";
 
 // Must match the window size in Window.module.css.
@@ -32,14 +32,23 @@ export interface ExplorerWindowState extends BaseWindowState {
   path: FolderApp[];
 }
 
-export type WindowState = TerminalWindowState | ExplorerWindowState;
+export interface WebWindowState extends BaseWindowState {
+  kind: "web";
+  app: WebApp;
+}
+
+export type WindowState =
+  | TerminalWindowState
+  | ExplorerWindowState
+  | WebWindowState;
 
 type WindowContent =
   | Pick<TerminalWindowState, "kind" | "app">
-  | Pick<ExplorerWindowState, "kind" | "path">;
+  | Pick<ExplorerWindowState, "kind" | "path">
+  | Pick<WebWindowState, "kind" | "app">;
 
 // The app a window is showing, for its name and icon.
-export const windowApp = (w: WindowState): TerminalApp | FolderApp =>
+export const windowApp = (w: WindowState): TerminalApp | FolderApp | WebApp =>
   w.kind === "explorer" ? w.path[w.path.length - 1] : w.app;
 
 // Minimized windows still count: the task bar is how they're restored.
@@ -104,7 +113,9 @@ export default function WindowProvider({ children }: WindowManagerProps) {
       const content: WindowContent =
         app.type === "folder"
           ? { kind: "explorer", path: [...parentPath, app] }
-          : { kind: "terminal", app };
+          : app.type === "web"
+            ? { kind: "web", app }
+            : { kind: "terminal", app };
 
       setWindows((windows) => {
         if (windows.some((w) => w.id === app.id)) {
