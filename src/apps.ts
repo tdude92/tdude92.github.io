@@ -3,7 +3,6 @@ import {
   TbBrandDiscord,
   TbBrandRust,
   TbCar,
-  TbDeviceGamepad2,
   TbFish,
   TbFolderFilled,
   TbGalaxy,
@@ -14,6 +13,7 @@ import {
   TbUserFilled,
 } from "react-icons/tb";
 import { DARK_MODE, Theme } from "@/util/Theme";
+import PixelSkullIcon from "@/components/icons/PixelSkullIcon";
 import TerminalData from "@/TerminalData";
 import AboutMe from "@/TerminalData/AboutMe";
 import AcreageContour from "@/TerminalData/Projects/AcreageContour";
@@ -131,7 +131,7 @@ const freedoom: WebApp = {
   type: "web",
   id: "freedoom",
   name: "Freedoom",
-  icon: TbDeviceGamepad2,
+  icon: PixelSkullIcon,
   url: "/freedoom/index.html",
 };
 
